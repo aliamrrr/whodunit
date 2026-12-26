@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="Whodunit in one picture: one fault, four suspects, three agents, one tested repair">
+<title>Whodunit in one picture: one fault, four suspects, three agents, one tested repair</title>
+<defs><filter id="lift" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#000" flood-opacity=".09"/><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000" flood-opacity=".14"/></filter><marker id="g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.500 1.500 7 5 1.500 8.500" fill="none" stroke="#a9a9b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.500 1.500 7 5 1.500 8.500" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.500 1.500 7 5 1.500 8.500" fill="none" stroke="#ff3b30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="v" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.500 1.500 7 5 1.500 8.500" fill="none" stroke="#1f9d4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>text{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.01em}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0}.line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="1200" height="560" rx="28" fill="#fff"/>
+<text x="48" y="64" font-size="26" font-weight="650" fill="#1c1c1e" text-anchor="start">One fault, four suspects</text>
+<text x="48" y="92" font-size="16" font-weight="400" fill="#6c6c72" text-anchor="start">A test fails on a simulated computer. Exactly one layer is lying.</text>
+<rect x="48" y="136" width="282" height="76" rx="20" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(66 156) scale(1.5)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path fill-rule="evenodd" d="M8 5h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm1.7 3.2A1.5 1.5 0 0 0 8.2 9.7v4.6a1.5 1.5 0 0 0 1.5 1.5h4.6a1.5 1.5 0 0 0 1.5-1.5V9.7a1.5 1.5 0 0 0-1.5-1.5Z"/><path class="line" d="M9 2.4v1.2M12 2.4v1.2M15 2.4v1.2M9 20.4v1.2M12 20.4v1.2M15 20.4v1.2M2.4 9h1.2M2.4 12h1.2M2.4 15h1.2M20.4 9h1.2M20.4 12h1.2M20.4 15h1.2"/></g><g fill="#0a84ff" style="color:#0a84ff"><rect x="10" y="10" width="4" height="4" rx="1"/></g></g>
+<text x="118" y="170" font-size="18" font-weight="600" fill="#1c1c1e" text-anchor="start">Chip</text>
+<text x="118" y="192" font-size="13" font-weight="400" fill="#6c6c72" text-anchor="start" class="m">dma.sv, uart.sv, spi.sv</text>
+<rect x="48" y="232" width="282" height="76" rx="20" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(66 252) scale(1.5)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path fill-rule="evenodd" d="M6 3.5h12A3.5 3.5 0 0 1 21.5 7v10a3.5 3.5 0 0 1-3.5 3.5H6A3.5 3.5 0 0 1 2.5 17V7A3.5 3.5 0 0 1 6 3.5Zm.9 5.2a1 1 0 0 0 0 1.4L8.8 12l-1.9 1.9a1 1 0 0 0 1.4 1.4l2.6-2.6a1 1 0 0 0 0-1.4L8.3 8.7a1 1 0 0 0-1.4 0Zm5.6 5.3a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2Z"/></g><g fill="#0a84ff" style="color:#0a84ff"></g></g>
+<text x="118" y="266" font-size="18" font-weight="600" fill="#1c1c1e" text-anchor="start">Firmware</text>
+<text x="118" y="288" font-size="13" font-weight="400" fill="#6c6c72" text-anchor="start" class="m">driver.c</text>
+<rect x="48" y="328" width="282" height="76" rx="20" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(66 348) scale(1.5)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path fill-rule="evenodd" d="M7 2.5h6.4a2 2 0 0 1 1.4.6l3.6 3.6a2 2 0 0 1 .6 1.4V18.5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-13a3 3 0 0 1 3-3Zm1.2 9.1a.9.9 0 0 0 0 1.8h6.6a.9.9 0 0 0 0-1.8Zm0 3.8a.9.9 0 0 0 0 1.8h4a.9.9 0 0 0 0-1.8Z"/></g><g fill="#0a84ff" style="color:#0a84ff"><path d="M8.2 7h2.6a.9.9 0 0 1 0 1.8H8.2a.9.9 0 0 1 0-1.8Z"/></g></g>
+<text x="118" y="362" font-size="18" font-weight="600" fill="#1c1c1e" text-anchor="start">Datasheet</text>
+<text x="118" y="384" font-size="13" font-weight="400" fill="#6c6c72" text-anchor="start" class="m">datasheet.json</text>
+<rect x="48" y="424" width="282" height="76" rx="20" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(66 444) scale(1.5)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path fill-rule="evenodd" d="M6 4h12a3.5 3.5 0 0 1 3.5 3.5v9A3.5 3.5 0 0 1 18 20H6a3.5 3.5 0 0 1-3.5-3.5v-9A3.5 3.5 0 0 1 6 4Zm.4 2.6a1.3 1.3 0 0 0-1.3 1.3v5a1.3 1.3 0 0 0 1.3 1.3h11.2a1.3 1.3 0 0 0 1.3-1.3v-5a1.3 1.3 0 0 0-1.3-1.3Z"/></g><g fill="#0a84ff" style="color:#0a84ff"><path class="line" stroke-width="1.7" d="M7 11.7h2V9h3v2.7h3V9h2"/></g></g>
+<text x="118" y="458" font-size="18" font-weight="600" fill="#1c1c1e" text-anchor="start">Test</text>
+<text x="118" y="480" font-size="13" font-weight="400" fill="#6c6c72" text-anchor="start" class="m">test.c, test_setup.json</text>
+<path d="M338 174 C392 174 392 318 436 318" fill="none" stroke="#c4c4ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#g)'/>
+<path d="M338 270 C392 270 392 318 436 318" fill="none" stroke="#c4c4ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M338 366 C392 366 392 318 436 318" fill="none" stroke="#c4c4ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M338 462 C392 462 392 318 436 318" fill="none" stroke="#c4c4ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="448" y="136" width="330" height="364" rx="28" fill="#f7f7f9" filter="url(#lift)"/>
+<text x="613" y="174" font-size="18" font-weight="600" fill="#1c1c1e" text-anchor="middle">Three AI agents</text>
+<rect x="466" y="196" width="294" height="84" rx="18" fill="#fff" filter="url(#lift)"/>
+<rect x="480" y="214" width="48" height="48" rx="14.879999999999999" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(490.56 224.56) scale(1.12)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path fill-rule="evenodd" d="M10 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm0 2.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Z"/><path class="line" stroke-width="2.6" d="m15.6 15.6 4.6 4.6"/></g><g fill="#0a84ff" style="color:#0a84ff"><path class="line" d="m7.9 10.1 1.5 1.5 2.8-3"/></g></g>
+<text x="544" y="226" font-size="16.5" font-weight="600" fill="#1c1c1e" text-anchor="start">Investigator</text>
+<text x="544" y="246" font-size="13" font-weight="400" fill="#6c6c72" text-anchor="start">reads the code, runs experiments,</text>
+<text x="544" y="263" font-size="13" font-weight="400" fill="#6c6c72" text-anchor="start">accuses one layer</text>
+<rect x="466" y="294" width="294" height="84" rx="18" fill="#fff" filter="url(#lift)"/>
+<rect x="480" y="312" width="48" height="48" rx="14.879999999999999" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(490.56 322.56) scale(1.12)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path fill-rule="evenodd" d="M12 5c4.7 0 8.2 3 9.7 6.1.3.6.3 1.2 0 1.8C20.2 16 16.7 19 12 19s-8.2-3-9.7-6.1a2 2 0 0 1 0-1.8C3.8 8 7.3 5 12 5Zm0 2.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4Z"/></g><g fill="#0a84ff" style="color:#0a84ff"><circle cx="12" cy="12" r="2.1"/></g></g>
+<text x="544" y="324" font-size="16.5" font-weight="600" fill="#1c1c1e" text-anchor="start">Skeptic</text>
+<text x="544" y="344" font-size="13" font-weight="400" fill="#6c6c72" text-anchor="start">looks for another explanation,</text>
+<text x="544" y="361" font-size="13" font-weight="400" fill="#6c6c72" text-anchor="start">can send the case back once</text>
+<rect x="466" y="392" width="294" height="84" rx="18" fill="#fff" filter="url(#lift)"/>
+<rect x="480" y="410" width="48" height="48" rx="14.879999999999999" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(490.56 420.56) scale(1.12)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path d="M20.7 6.7a.7.7 0 0 0-1.2-.3l-2.3 2.3-2.2-.6-.6-2.2 2.3-2.3a.7.7 0 0 0-.3-1.2 5.6 5.6 0 0 0-7 7L3.7 15a3.3 3.3 0 0 0 0 4.7l.6.6a3.3 3.3 0 0 0 4.7 0l5.7-5.7a5.6 5.6 0 0 0 6-7.9Z"/><circle cx="6.7" cy="17.3" r="1.2" fill="#fff"/></g><g fill="#0a84ff" style="color:#0a84ff"></g></g>
+<text x="544" y="422" font-size="16.5" font-weight="600" fill="#1c1c1e" text-anchor="start">Repairer</text>
+<text x="544" y="442" font-size="13" font-weight="400" fill="#6c6c72" text-anchor="start">writes a patch, compiles it,</text>
+<text x="544" y="459" font-size="13" font-weight="400" fill="#6c6c72" text-anchor="start">tests it on the simulator</text>
+<path d="M786 318 H 836" fill="none" stroke="#0a84ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#b)'/>
+<rect x="850" y="136" width="302" height="364" rx="20" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(874 162) scale(1.66667)" fill="#1f9d4a" stroke-width="1.9" style="color:#1f9d4a"><g><path fill-rule="evenodd" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.3 12.3 2.5 2.5 5-5.3"/></g><g fill="#0a84ff" style="color:#0a84ff"></g></g>
+<text x="926" y="180" font-size="18" font-weight="600" fill="#1c1c1e" text-anchor="start">A tested answer</text>
+<text x="926" y="201" font-size="13.5" font-weight="400" fill="#6c6c72" text-anchor="start">accepted only if</text>
+<g transform="translate(874 229) scale(1)" fill="#1f9d4a" stroke-width="1.9" style="color:#1f9d4a"><g><path fill-rule="evenodd" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.3 12.3 2.5 2.5 5-5.3"/></g><g fill="#0a84ff" style="color:#0a84ff"></g></g>
+<text x="908" y="246" font-size="15.5" font-weight="500" fill="#1c1c1e" text-anchor="start">The failing test passes</text>
+<g transform="translate(874 289) scale(1)" fill="#1f9d4a" stroke-width="1.9" style="color:#1f9d4a"><g><path fill-rule="evenodd" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.3 12.3 2.5 2.5 5-5.3"/></g><g fill="#0a84ff" style="color:#0a84ff"></g></g>
+<text x="908" y="306" font-size="15.5" font-weight="500" fill="#1c1c1e" text-anchor="start">Other inputs pass too</text>
+<g transform="translate(874 349) scale(1)" fill="#1f9d4a" stroke-width="1.9" style="color:#1f9d4a"><g><path fill-rule="evenodd" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.3 12.3 2.5 2.5 5-5.3"/></g><g fill="#0a84ff" style="color:#0a84ff"></g></g>
+<text x="908" y="366" font-size="15.5" font-weight="500" fill="#1c1c1e" text-anchor="start">The data is right</text>
+<text x="908" y="385" font-size="13" font-weight="400" fill="#6c6c72" text-anchor="start">checked without trusting the test</text>
+<g transform="translate(874 409) scale(1)" fill="#1f9d4a" stroke-width="1.9" style="color:#1f9d4a"><g><path fill-rule="evenodd" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.3 12.3 2.5 2.5 5-5.3"/></g><g fill="#0a84ff" style="color:#0a84ff"></g></g>
+<text x="908" y="426" font-size="15.5" font-weight="500" fill="#1c1c1e" text-anchor="start">A wrong byte is still caught</text>
+<text x="908" y="445" font-size="13" font-weight="400" fill="#6c6c72" text-anchor="start">so the test was not weakened</text>
+</svg>

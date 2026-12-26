@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 640" width="1240" height="640" role="img" aria-label="The agent workflow: brief, investigator, tools, skeptic, repairer, workshop, report">
+<title>The agent workflow: brief, investigator, tools, skeptic, repairer, workshop, report</title>
+<defs><filter id="lift" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#000" flood-opacity=".09"/><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000" flood-opacity=".14"/></filter><marker id="g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.500 1.500 7 5 1.500 8.500" fill="none" stroke="#a9a9b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.500 1.500 7 5 1.500 8.500" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.500 1.500 7 5 1.500 8.500" fill="none" stroke="#ff3b30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="v" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.500 1.500 7 5 1.500 8.500" fill="none" stroke="#1f9d4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>text{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.01em}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0}.line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="1240" height="640" rx="28" fill="#fff"/>
+<text x="48" y="62" font-size="26" font-weight="650" fill="#1c1c1e" text-anchor="start">How the agents work</text>
+<text x="48" y="90" font-size="16" font-weight="400" fill="#6c6c72" text-anchor="start">Each box is a node of the LangGraph workflow. The hidden answer never enters it.</text>
+<rect x="48" y="150" width="250" height="130" rx="20" fill="#fff" filter="url(#lift)"/>
+<rect x="64" y="168" width="48" height="48" rx="14.879999999999999" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(74.56 178.56) scale(1.12)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path d="M11 6.3C9.3 5 7 4.5 4.3 4.6A1.9 1.9 0 0 0 2.5 6.5v9.9c0 1.1.9 1.9 1.9 1.9 2.6 0 4.8.5 6.6 1.7ZM13 6.3c1.7-1.3 4-1.8 6.7-1.7a1.9 1.9 0 0 1 1.8 1.9v9.9c0 1.1-.9 1.9-1.9 1.9-2.6 0-4.8.5-6.6 1.7Z"/></g><g fill="#0a84ff" style="color:#0a84ff"></g></g>
+<text x="128" y="188" font-size="17.5" font-weight="600" fill="#1c1c1e" text-anchor="start">Brief</text>
+<text x="128" y="208" font-size="13.5" font-weight="400" fill="#6c6c72" text-anchor="start">the facts of the case</text>
+<text x="66" y="244" font-size="13.5" font-weight="400" fill="#1c1c1e" text-anchor="start">symptom, inputs, file names</text>
+<rect x="376" y="150" width="300" height="170" rx="20" fill="#fff" filter="url(#lift)"/>
+<rect x="392" y="168" width="48" height="48" rx="14.879999999999999" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(402.56 178.56) scale(1.12)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path fill-rule="evenodd" d="M10 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm0 2.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Z"/><path class="line" stroke-width="2.6" d="m15.6 15.6 4.6 4.6"/></g><g fill="#0a84ff" style="color:#0a84ff"><path class="line" d="m7.9 10.1 1.5 1.5 2.8-3"/></g></g>
+<text x="456" y="188" font-size="17.5" font-weight="600" fill="#1c1c1e" text-anchor="start">Investigator</text>
+<text x="456" y="208" font-size="13.5" font-weight="400" fill="#6c6c72" text-anchor="start">mistral-5-nano</text>
+<text x="394" y="244" font-size="13.5" font-weight="400" fill="#1c1c1e" text-anchor="start">names two suspects, then picks the</text>
+<text x="394" y="264" font-size="13.5" font-weight="400" fill="#1c1c1e" text-anchor="start">call that separates them best</text>
+<text x="394" y="284" font-size="13.5" font-weight="400" fill="#1c1c1e" text-anchor="start">14 calls at most</text>
+<rect x="376" y="430" width="300" height="150" rx="20" fill="#fff" filter="url(#lift)"/>
+<rect x="392" y="448" width="48" height="48" rx="14.879999999999999" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(402.56 458.56) scale(1.12)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path class="line" d="M3 8.5h3.5v-4h5v4H15v-4h3.5v4H21"/></g><g fill="#0a84ff" style="color:#0a84ff"><path class="line" d="M3 19h6v-4h5.5v4H21"/></g></g>
+<text x="456" y="468" font-size="17.5" font-weight="600" fill="#1c1c1e" text-anchor="start">Tools</text>
+<text x="456" y="488" font-size="13.5" font-weight="400" fill="#6c6c72" text-anchor="start">on the simulated board</text>
+<text x="394" y="524" font-size="13.5" font-weight="400" fill="#1c1c1e" text-anchor="start">read a file, run an experiment,</text>
+<text x="394" y="544" font-size="13.5" font-weight="400" fill="#1c1c1e" text-anchor="start">run the test with other inputs</text>
+<rect x="776" y="150" width="300" height="170" rx="20" fill="#fff" filter="url(#lift)"/>
+<rect x="792" y="168" width="48" height="48" rx="14.879999999999999" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(802.56 178.56) scale(1.12)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path fill-rule="evenodd" d="M12 5c4.7 0 8.2 3 9.7 6.1.3.6.3 1.2 0 1.8C20.2 16 16.7 19 12 19s-8.2-3-9.7-6.1a2 2 0 0 1 0-1.8C3.8 8 7.3 5 12 5Zm0 2.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4Z"/></g><g fill="#0a84ff" style="color:#0a84ff"><circle cx="12" cy="12" r="2.1"/></g></g>
+<text x="856" y="188" font-size="17.5" font-weight="600" fill="#1c1c1e" text-anchor="start">Skeptic</text>
+<text x="856" y="208" font-size="13.5" font-weight="400" fill="#6c6c72" text-anchor="start">fresh eyes</text>
+<text x="794" y="244" font-size="13.5" font-weight="400" fill="#1c1c1e" text-anchor="start">sees the evidence and the accused</text>
+<text x="794" y="264" font-size="13.5" font-weight="400" fill="#1c1c1e" text-anchor="start">code, looks for another layer</text>
+<text x="794" y="284" font-size="13.5" font-weight="400" fill="#1c1c1e" text-anchor="start">that fits as well</text>
+<rect x="776" y="430" width="206" height="150" rx="20" fill="#fff" filter="url(#lift)"/>
+<rect x="792" y="448" width="48" height="48" rx="14.879999999999999" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(802.56 458.56) scale(1.12)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path d="M20.7 6.7a.7.7 0 0 0-1.2-.3l-2.3 2.3-2.2-.6-.6-2.2 2.3-2.3a.7.7 0 0 0-.3-1.2 5.6 5.6 0 0 0-7 7L3.7 15a3.3 3.3 0 0 0 0 4.7l.6.6a3.3 3.3 0 0 0 4.7 0l5.7-5.7a5.6 5.6 0 0 0 6-7.9Z"/><circle cx="6.7" cy="17.3" r="1.2" fill="#fff"/></g><g fill="#0a84ff" style="color:#0a84ff"></g></g>
+<text x="856" y="468" font-size="17.5" font-weight="600" fill="#1c1c1e" text-anchor="start">Repairer</text>
+<text x="856" y="488" font-size="13.5" font-weight="400" fill="#6c6c72" text-anchor="start">one patch</text>
+<text x="794" y="524" font-size="13.5" font-weight="400" fill="#1c1c1e" text-anchor="start">smallest change that</text>
+<text x="794" y="544" font-size="13.5" font-weight="400" fill="#1c1c1e" text-anchor="start">fixes the root cause</text>
+<rect x="1020" y="430" width="190" height="150" rx="20" fill="#fff" filter="url(#lift)"/>
+<rect x="1036" y="448" width="48" height="48" rx="14.879999999999999" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(1046.56 458.56) scale(1.12)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path class="line" d="M4 7.5h7M17.5 7.5H20M4 16.5h2.5M13 16.5h7"/><circle cx="9.7" cy="16.5" r="3"/></g><g fill="#0a84ff" style="color:#0a84ff"><circle cx="14.3" cy="7.5" r="3"/></g></g>
+<text x="1100" y="468" font-size="17.5" font-weight="600" fill="#1c1c1e" text-anchor="start">Workshop</text>
+<text x="1100" y="488" font-size="13.5" font-weight="400" fill="#6c6c72" text-anchor="start">real tools</text>
+<text x="1038" y="524" font-size="13.5" font-weight="400" fill="#1c1c1e" text-anchor="start">compiles, runs,</text>
+<text x="1038" y="544" font-size="13.5" font-weight="400" fill="#1c1c1e" text-anchor="start">checks the result</text>
+<path d="M304 214 H 364" fill="none" stroke="#c4c4ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#g)'/>
+<path d="M470 326 V 418" fill="none" stroke="#0a84ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#b)'/>
+<path d="M582 424 V 332" fill="none" stroke="#0a84ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#b)'/>
+<text x="458" y="380" font-size="13.5" font-weight="500" fill="#0a84ff" text-anchor="end">call</text>
+<text x="594" y="380" font-size="13.5" font-weight="500" fill="#0a84ff" text-anchor="start">evidence</text>
+<path d="M682 214 H 764" fill="none" stroke="#c4c4ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#g)'/>
+<text x="723" y="202" font-size="13.5" font-weight="500" fill="#6c6c72" text-anchor="middle">accuses</text>
+<path d="M770 280 H 688" fill="none" stroke="#ff3b30" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray='2 7' marker-end='url(#r)'/>
+<text x="727" y="304" font-size="13" font-weight="500" fill="#ff3b30" text-anchor="middle">objects,</text>
+<text x="727" y="320" font-size="13" font-weight="500" fill="#ff3b30" text-anchor="middle">once</text>
+<path d="M878 326 V 418" fill="none" stroke="#c4c4ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#g)'/>
+<text x="890" y="380" font-size="13.5" font-weight="500" fill="#6c6c72" text-anchor="start">approves</text>
+<path d="M986 484 H 1008" fill="none" stroke="#c4c4ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#g)'/>
+<path d="M1115 586 V 604 Q1115 614 1105 614 H 889 Q879 614 879 604 V 592" fill="none" stroke="#ff3b30" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray='2 7' marker-end='url(#r)'/>
+<text x="996" y="606" font-size="13" font-weight="500" fill="#ff3b30" text-anchor="middle">fails, 3 tries</text>
+<path d="M1160 424 V 332" fill="none" stroke="#1f9d4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#v)'/>
+<rect x="1100" y="196" width="112" height="124" rx="20" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(1136 212) scale(1.66667)" fill="#1f9d4a" stroke-width="1.9" style="color:#1f9d4a"><g><path fill-rule="evenodd" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.3 12.3 2.5 2.5 5-5.3"/></g><g fill="#0a84ff" style="color:#0a84ff"></g></g>
+<text x="1156" y="276" font-size="16.5" font-weight="600" fill="#1c1c1e" text-anchor="middle">Report</text>
+<text x="1156" y="297" font-size="13.5" font-weight="400" fill="#6c6c72" text-anchor="middle">graded</text>
+</svg>

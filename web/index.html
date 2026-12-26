@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Whodunit</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="vendor/three.min.js" defer></script>
+    <script src="js/main.js" type="module"></script>
+  </head>
+  <body>
+    <h1 class="screen-reader-only">Whodunit, le détective des cartes électroniques</h1>
+    <canvas
+      id="board"
+      tabindex="0"
+      role="img"
+      aria-label="Carte électronique en 3D avec sa datasheet et son appareil de test. Glisser, ou utiliser les flèches, pour la faire tourner."
+    ></canvas>
+    <div id="tag" class="tag" aria-hidden="true"></div>
+    <main id="thread" aria-live="polite" aria-label="Raisonnement"></main>
+    <div id="dock">
+      <div id="list" class="menu" hidden></div>
+      <div id="paces" class="menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-pace="1" data-name="Normal" aria-checked="true">
+          <span>Normal<small>On a le temps de tout lire</small></span>
+        </button>
+        <button type="button" role="menuitemradio" data-pace="2.5" data-name="Rapide" aria-checked="false">
+          <span>Rapide<small>Pour aller vite au résultat</small></span>
+        </button>
+      </div>
+      <form id="bar">
+        <button
+          type="button"
+          id="more"
+          class="icon-button"
+          aria-label="Choisir un problème dans la liste"
+          aria-expanded="false"
+        ></button>
+        <textarea id="question" rows="1" aria-label="Décris ton problème" placeholder="Décris le problème"></textarea>
+        <button type="button" id="pace" aria-haspopup="menu" aria-expanded="false" aria-label="Rythme">
+          <span>Normal</span>
+        </button>
+        <button id="send" class="icon-button" aria-label="Lancer l'enquête" disabled></button>
+      </form>
+      <div id="suggestions"></div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+.env
+.venv/
+.venv-phoenix/
+.phoenix/
+build/
+data/traces/
+data/agent_runs*.jsonl
+third_party/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

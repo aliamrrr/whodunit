@@ -1,0 +1,40 @@
+{
+ "part": "WD-1 microcontroller",
+ "dma": {
+  "SRC": 0,
+  "DST": 4,
+  "LEN": 8,
+  "CTRL": 12,
+  "STATUS": 16,
+  "LEN_unit": "bytes",
+  "CTRL.START": 0,
+  "CTRL.IRQ_EN": 1,
+  "STATUS.BUSY": 0,
+  "STATUS.DONE": 1,
+  "DONE_clear": "write 1"
+ },
+ "uart": {
+  "TXDATA": 0,
+  "STATUS": 4,
+  "BAUDDIV": 8,
+  "CTRL": 12,
+  "BAUDDIV_formula": "clocks per bit - 1",
+  "CTRL.EN": 0,
+  "CTRL.PARITY_EN": 1,
+  "CTRL.PARITY_ODD": 2,
+  "PARITY_ODD_value": 1,
+  "STATUS.TX_FULL": 0,
+  "STATUS.TX_EMPTY": 1
+ },
+ "spi": {
+  "TXDATA": 0,
+  "RXDATA": 4,
+  "STATUS": 8,
+  "CTRL": 12,
+  "CS": 16,
+  "CTRL.EN": 0,
+  "CTRL.CLKDIV_lsb": 8,
+  "STATUS.BUSY": 0,
+  "STATUS.RXVALID": 1
+ }
+}

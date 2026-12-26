@@ -1,0 +1,785 @@
+[
+ {
+  "id": "C1",
+  "layer": "chip",
+  "peripheral": "dma",
+  "title": "Byte counter is off by one when the source address is unaligned",
+  "effect": "If the source address is not a multiple of 4, the counter starts one too low. The last byte is never copied, yet the chip still reports DONE.",
+  "symptom": "Quand l'adresse source n'est pas alignée, ma copie mémoire DMA perd toujours le dernier octet : 14 octets arrivent sur 15.",
+  "mutations": [
+   {
+    "file": "dma.sv",
+    "clean": "          rem <= len;\n",
+    "faulty": "          rem <= len;\n          if (src[1:0] != 0) rem <= len - 1;\n",
+    "switched": "          rem <= len;\n          if (fault_i == 1 && src[1:0] != 0) rem <= len - 1;\n"
+   }
+  ]
+ },
+ {
+  "id": "C2",
+  "layer": "chip",
+  "peripheral": "dma",
+  "title": "Byte counter is only 6 bits wide",
+  "effect": "Only 6 bits of the length reach the counter, so it can count to 63 at most. Ask for 80 bytes and it sees 16.",
+  "symptom": "Les grandes copies DMA sont tronquées : 3 octets arrivent sur 67. En dessous de 64 octets, tout va bien.",
+  "mutations": [
+   {
+    "file": "dma.sv",
+    "clean": "          rem <= len;\n",
+    "faulty": "          rem <= {26'b0, len[5:0]};\n",
+    "switched": "          rem <= len;\n          if (fault_i == 2) rem <= {26'b0, len[5:0]};\n"
+   }
+  ]
+ },
+ {
+  "id": "C3",
+  "layer": "chip",
+  "peripheral": "dma",
+  "title": "Byte lane is taken from the source address",
+  "effect": "The chip looks at the source address instead. Bytes land in the wrong place inside each word.",
+  "symptom": "Quand la source et la destination ne sont pas alignées pareil, les octets copiés par le DMA arrivent mélangés, au mauvais endroit.",
+  "mutations": [
+   {
+    "file": "dma.sv",
+    "clean": "lane_dst = d[1:0];",
+    "faulty": "lane_dst = s[1:0];",
+    "switched": "lane_dst = (fault_i == 3) ? s[1:0] : d[1:0];"
+   }
+  ]
+ },
+ {
+  "id": "C4",
+  "layer": "chip",
+  "peripheral": "dma",
+  "title": "A 3-byte tail after whole words is skipped",
+  "effect": "If exactly 3 bytes are left after a word, the chip stops there and reports DONE.",
+  "symptom": "Une copie DMA de 15 octets alignée perd les 3 derniers octets : 12 arrivent sur 15.",
+  "mutations": [
+   {
+    "file": "dma.sv",
+    "clean": "wire last = rem_n == 0;",
+    "faulty": "wire last = rem_n == 0 || (word && rem_n == 3);",
+    "switched": "wire last = rem_n == 0 || (fault_i == 4 && word && rem_n == 3);"
+   }
+  ]
+ },
+ {
+  "id": "C5",
+  "layer": "chip",
+  "peripheral": "dma",
+  "title": "Interrupt line is never raised",
+  "effect": "The line is never raised. The copy completes, but the firmware waits for a signal that never comes.",
+  "symptom": "En mode interruption, la copie DMA de 15 octets ne se termine jamais. L'interruption ne semble pas arriver. En polling, ça marche.",
+  "mutations": [
+   {
+    "file": "dma.sv",
+    "clean": "irq_o       = done && irq_en;",
+    "faulty": "irq_o       = 1'b0;",
+    "switched": "irq_o       = done && irq_en && fault_i != 5;"
+   }
+  ]
+ },
+ {
+  "id": "C6",
+  "layer": "chip",
+  "peripheral": "dma",
+  "title": "DONE flag cannot be cleared",
+  "effect": "The clear request does nothing. A second copy looks finished before it has started. In interrupt mode the interrupt never goes away, so the program is stuck.",
+  "symptom": "Deux copies DMA de suite avec des adresses non alignées bloquent le programme en mode interruption.",
+  "mutations": [
+   {
+    "file": "dma.sv",
+    "clean": "5'h10: if (wdata_i[1]) done <= 0;",
+    "faulty": "5'h10: ;",
+    "switched": "5'h10: if (wdata_i[1] && fault_i != 6) done <= 0;"
+   }
+  ]
+ },
+ {
+  "id": "C7",
+  "layer": "chip",
+  "peripheral": "uart",
+  "title": "FULL flag rises one entry late",
+  "effect": "The chip waits for a ninth entry before raising FULL, and a ninth entry cannot exist. The firmware is never told to wait, and the extra bytes are dropped.",
+  "symptom": "Les messages UART longs perdent des octets après le neuvième. Les messages courts passent, et si je ralentis le firmware tout passe.",
+  "mutations": [
+   {
+    "file": "uart.sv",
+    "clean": "wire full  = cnt == 8;",
+    "faulty": "wire full  = cnt > 8;",
+    "switched": "wire full  = (fault_i == 7) ? cnt > 8 : cnt == 8;"
+   }
+  ]
+ },
+ {
+  "id": "C8",
+  "layer": "chip",
+  "peripheral": "uart",
+  "title": "Parity ignores bit 7",
+  "effect": "The chip leaves out bit 7. Every byte of 128 or more gets the wrong parity bit, and the receiver rejects it.",
+  "symptom": "Avec la parité activée, l'UART envoie certains octets rejetés par le récepteur, surtout ceux dont la valeur est supérieure à 127.",
+  "mutations": [
+   {
+    "file": "uart.sv",
+    "clean": "wire parity = (^head) ^ par_odd;",
+    "faulty": "wire parity = (^head[6:0]) ^ par_odd;",
+    "switched": "wire parity = (fault_i == 8 ? ^head[6:0] : ^head) ^ par_odd;"
+   }
+  ]
+ },
+ {
+  "id": "C9",
+  "layer": "chip",
+  "peripheral": "uart",
+  "title": "Only 4 bits of the baud divider are wired",
+  "effect": "Only 4 bits of the divider are wired up, so it cannot go above 15. Slow speeds come out far too fast.",
+  "symptom": "L'UART fonctionne à grande vitesse mais envoie n'importe quoi à 40 cycles par bit, sans parité.",
+  "mutations": [
+   {
+    "file": "uart.sv",
+    "clean": "bit_elapsed = tick == clocks_per_bit_minus_one;",
+    "faulty": "bit_elapsed = tick == {12'b0, clocks_per_bit_minus_one[3:0]};",
+    "switched": "bit_elapsed = tick == (fault_i == 9 ? {12'b0, clocks_per_bit_minus_one[3:0]} : clocks_per_bit_minus_one);"
+   }
+  ]
+ },
+ {
+  "id": "C10",
+  "layer": "chip",
+  "peripheral": "uart",
+  "title": "FIFO write pointer wraps at 7, not 8",
+  "effect": "The write position jumps back one slot early, but the read position does not. From the eighth byte on, the wrong slots are sent.",
+  "symptom": "À partir du huitième octet, l'UART envoie des octets mélangés ou anciens.",
+  "mutations": [
+   {
+    "file": "uart.sv",
+    "clean": "wp <= wp + 1;",
+    "faulty": "wp <= (wp == 6) ? 3'd0 : wp + 1;",
+    "switched": "wp <= (fault_i == 10 && wp == 6) ? 3'd0 : wp + 1;"
+   }
+  ]
+ },
+ {
+  "id": "C11",
+  "layer": "chip",
+  "peripheral": "spi",
+  "title": "BUSY drops one bit early",
+  "effect": "BUSY drops while the last bit is still on its way. The firmware reads an unfinished byte, and its next request is ignored because the transfer is still running.",
+  "symptom": "La lecture flash SPI est fausse avec un diviseur d'horloge lent, mais correcte si je ralentis le firmware ou si le bus est rapide.",
+  "mutations": [
+   {
+    "file": "spi.sv",
+    "clean": "wire busy_seen = busy;",
+    "faulty": "wire busy_seen = busy && n != 1;",
+    "switched": "wire busy_seen = (fault_i == 11) ? busy && n != 1 : busy;"
+   }
+  ]
+ },
+ {
+  "id": "C12",
+  "layer": "chip",
+  "peripheral": "spi",
+  "title": "MISO is sampled three clocks stale",
+  "effect": "It looks at a copy of the line that is 3 clock ticks old. On a fast bus, that still shows an earlier bit.",
+  "symptom": "La lecture flash SPI est fausse à grande vitesse, avec un diviseur de 1, mais correcte quand le bus est lent.",
+  "mutations": [
+   {
+    "file": "spi.sv",
+    "clean": "wire din = miso_i;",
+    "faulty": "wire din = miso_q[2];",
+    "switched": "wire din = (fault_i == 12) ? miso_q[2] : miso_i;"
+   },
+   {
+    "file": "spi.sv",
+    "clean": "  logic [3:0] n;\n",
+    "faulty": "  logic [3:0] n;\n  logic [2:0] miso_q;\n",
+    "switched": "  logic [3:0] n;\n  logic [2:0] miso_q;\n",
+    "scaffold": true
+   },
+   {
+    "file": "spi.sv",
+    "clean": "      n <= 0;\n",
+    "faulty": "      n <= 0;\n      miso_q <= 0;\n",
+    "switched": "      n <= 0;\n      miso_q <= 0;\n",
+    "scaffold": true
+   },
+   {
+    "file": "spi.sv",
+    "clean": "      if (req_i && !we_i && addr_i == 5'h04) rxvalid <= 0;\n",
+    "faulty": "      miso_q <= {miso_q[1:0], miso_i};\n      if (req_i && !we_i && addr_i == 5'h04) rxvalid <= 0;\n",
+    "switched": "      miso_q <= {miso_q[1:0], miso_i};\n      if (req_i && !we_i && addr_i == 5'h04) rxvalid <= 0;\n",
+    "scaffold": true
+   }
+  ]
+ },
+ {
+  "id": "C13",
+  "layer": "chip",
+  "peripheral": "spi",
+  "title": "First byte clocks only 7 bits at slow speeds",
+  "effect": "The first byte of a slow transfer gets only 7. The flash chip misreads the command and never sends the data.",
+  "symptom": "La flash SPI ne répond pas correctement à basse vitesse, avec un diviseur de 3. À grande vitesse, la lecture est bonne.",
+  "mutations": [
+   {
+    "file": "spi.sv",
+    "clean": "n <= 4'd8;",
+    "faulty": "n <= (first && half_period_minus_one > 2) ? 4'd7 : 4'd8;",
+    "switched": "n <= (fault_i == 13 && first && half_period_minus_one > 2) ? 4'd7 : 4'd8;"
+   },
+   {
+    "file": "spi.sv",
+    "clean": "  logic en, busy, rxvalid;\n",
+    "faulty": "  logic en, busy, rxvalid, first;\n",
+    "switched": "  logic en, busy, rxvalid, first;\n",
+    "scaffold": true
+   },
+   {
+    "file": "spi.sv",
+    "clean": "      cs_no <= 1;\n",
+    "faulty": "      cs_no <= 1;\n      first <= 0;\n",
+    "switched": "      cs_no <= 1;\n      first <= 0;\n",
+    "scaffold": true
+   },
+   {
+    "file": "spi.sv",
+    "clean": "        5'h10: cs_no <= !wdata_i[0];\n",
+    "faulty": "        5'h10: begin\n          cs_no <= !wdata_i[0];\n          first <= wdata_i[0];\n        end\n",
+    "switched": "        5'h10: begin\n          cs_no <= !wdata_i[0];\n          first <= wdata_i[0];\n        end\n",
+    "scaffold": true
+   },
+   {
+    "file": "spi.sv",
+    "clean": "        tx <= wdata_i[7:0];\n",
+    "faulty": "        tx <= wdata_i[7:0];\n        first <= 0;\n",
+    "switched": "        tx <= wdata_i[7:0];\n        first <= 0;\n",
+    "scaffold": true
+   }
+  ]
+ },
+ {
+  "id": "F1",
+  "layer": "firmware",
+  "peripheral": "dma",
+  "title": "Length is rounded down to whole words",
+  "effect": "It rounds the length down to a multiple of 4. Up to 3 bytes at the end are never even requested.",
+  "symptom": "La copie DMA perd de 1 à 3 octets à la fin quand la longueur n'est pas un multiple de 4 : 20 sur 23.",
+  "mutations": [
+   {
+    "file": "driver.c",
+    "clean": "  len_t n = (len_t)len;\n",
+    "faulty": "  len_t n = (len_t)len;\n  n &= ~3u;\n"
+   }
+  ]
+ },
+ {
+  "id": "F2",
+  "layer": "firmware",
+  "peripheral": "dma",
+  "title": "Length is kept in an 8-bit variable",
+  "effect": "It is only 8 bits wide, so it cannot go above 255. A 300-byte request silently becomes 44.",
+  "symptom": "Une copie DMA de 300 octets ne transfère que 44 octets. Les copies de moins de 256 octets sont bonnes.",
+  "mutations": [
+   {
+    "file": "driver.c",
+    "clean": "typedef uint32_t len_t;",
+    "faulty": "typedef uint8_t len_t;"
+   }
+  ]
+ },
+ {
+  "id": "F3",
+  "layer": "firmware",
+  "peripheral": "dma",
+  "title": "Interrupt mode returns without waiting",
+  "effect": "In interrupt mode it returns at once. The test reads memory while the copy is still running, and a second copy started too soon is ignored by the chip.",
+  "symptom": "En mode interruption, la copie DMA semble se terminer tout de suite et la destination est encore vide quand je la lis.",
+  "mutations": [
+   {
+    "file": "driver.c",
+    "clean": "  while (timeout--) {\n",
+    "faulty": "  if (irq) return 0;\n  while (timeout--) {\n"
+   }
+  ]
+ },
+ {
+  "id": "F4",
+  "layer": "firmware",
+  "peripheral": "dma",
+  "title": "Done flag is cleared after START and races the interrupt",
+  "effect": "It wipes the note after starting. If the copy has already finished, the driver erases the signal and waits forever.",
+  "symptom": "En mode interruption, le programme se bloque parfois pour toujours après une petite copie DMA. En polling, tout marche.",
+  "mutations": [
+   {
+    "file": "driver.c",
+    "clean": "DMA_DONE_CLEAR);\n  dma_flag = 0;\n  wr(DMA_BASE + DMA_SRC",
+    "faulty": "DMA_DONE_CLEAR);\n  wr(DMA_BASE + DMA_SRC"
+   },
+   {
+    "file": "driver.c",
+    "clean": "  wr(DMA_BASE + DMA_CTRL, BIT(DMA_CTRL_START) | (irq ? BIT(DMA_CTRL_IRQ_EN) : 0));\n",
+    "faulty": "  wr(DMA_BASE + DMA_CTRL, BIT(DMA_CTRL_START) | (irq ? BIT(DMA_CTRL_IRQ_EN) : 0));\n  for (volatile int i = 0; i < 12; i++) ;\n  dma_flag = 0;\n"
+   }
+  ]
+ },
+ {
+  "id": "F5",
+  "layer": "firmware",
+  "peripheral": "dma",
+  "title": "A stale DONE flag is never cleared",
+  "effect": "The driver never does. The second copy sees the old DONE and returns before the new data has arrived.",
+  "symptom": "Deux copies DMA de suite en polling : la deuxième est déclarée finie avant d'avoir commencé.",
+  "mutations": [
+   {
+    "file": "driver.c",
+    "clean": "  wr(DMA_BASE + DMA_STATUS, DMA_DONE_CLEAR);\n",
+    "faulty": ""
+   }
+  ]
+ },
+ {
+  "id": "F6",
+  "layer": "firmware",
+  "peripheral": "dma",
+  "title": "Length is one byte short",
+  "effect": "It asks for one byte less. Every copy loses its last byte.",
+  "symptom": "Il manque systématiquement le dernier octet de mes copies DMA : 66 sur 67 en mode interruption.",
+  "mutations": [
+   {
+    "file": "driver.c",
+    "clean": "  len_t n = (len_t)len;\n",
+    "faulty": "  len_t n = (len_t)len;\n  n -= 1;\n"
+   }
+  ]
+ },
+ {
+  "id": "F7",
+  "layer": "firmware",
+  "peripheral": "uart",
+  "title": "Transmit does not check FULL",
+  "effect": "The driver never looks. Once the queue is full, the extra bytes are dropped.",
+  "symptom": "Les longs messages UART perdent des octets : 9 arrivent sur 24. Les messages courts passent.",
+  "mutations": [
+   {
+    "file": "driver.c",
+    "clean": "    while (rd(UART_BASE + UART_STATUS) & BIT(UART_STATUS_FULL)) ;\n",
+    "faulty": ""
+   }
+  ]
+ },
+ {
+  "id": "F8",
+  "layer": "firmware",
+  "peripheral": "uart",
+  "title": "Baud divider is off by one",
+  "effect": "The driver writes one too many. Each bit lasts slightly too long, and by the end of a byte the receiver has drifted out of step.",
+  "symptom": "À 10 cycles par bit, l'UART envoie des octets corrompus en parité impaire. À faible vitesse, tout est correct.",
+  "mutations": [
+   {
+    "file": "driver.c",
+    "clean": "uint32_t div = UART_DIV_ENC(clks);",
+    "faulty": "uint32_t div = UART_DIV_ENC(clks) + 1;"
+   }
+  ]
+ },
+ {
+  "id": "F9",
+  "layer": "firmware",
+  "peripheral": "uart",
+  "title": "UART is switched off before the FIFO drains",
+  "effect": "It switches off as soon as the last byte is queued. The byte being sent is cut short and the waiting ones are lost.",
+  "symptom": "L'UART envoie les 3 premiers octets puis plus rien : la fin du message disparaît.",
+  "mutations": [
+   {
+    "file": "driver.c",
+    "clean": "  while (!(rd(UART_BASE + UART_STATUS) & BIT(UART_STATUS_EMPTY))) ;\n",
+    "faulty": ""
+   }
+  ]
+ },
+ {
+  "id": "F10",
+  "layer": "firmware",
+  "peripheral": "uart",
+  "title": "Odd parity request is ignored",
+  "effect": "The driver ignores the request and sends even parity. The receiver rejects every byte.",
+  "symptom": "La parité impaire est refusée par le récepteur UART, alors que la parité paire fonctionne.",
+  "mutations": [
+   {
+    "file": "driver.c",
+    "clean": "uint32_t odd = parity == PARITY_ODD;",
+    "faulty": "uint32_t odd = 0;"
+   }
+  ]
+ },
+ {
+  "id": "F11",
+  "layer": "firmware",
+  "peripheral": "spi",
+  "title": "RXDATA is read while the transfer is still running",
+  "effect": "The driver does not wait. It reads whatever was left in the register, and its next request arrives in the middle of the transfer.",
+  "symptom": "Les octets lus en flash SPI sont faux, sauf si j'ajoute des pauses dans le firmware.",
+  "mutations": [
+   {
+    "file": "driver.c",
+    "clean": "  while (rd(SPI_BASE + SPI_STATUS) & BIT(SPI_STATUS_BUSY)) ;\n",
+    "faulty": ""
+   }
+  ]
+ },
+ {
+  "id": "F12",
+  "layer": "firmware",
+  "peripheral": "spi",
+  "title": "Flash address is sent low byte first",
+  "effect": "The driver sends the lowest byte first. Address 0x123456 is read as 0x563412.",
+  "symptom": "La flash SPI renvoie des données d'une autre adresse : tout est faux, sauf à l'adresse zéro.",
+  "mutations": [
+   {
+    "file": "driver.c",
+    "clean": "spi_xfer(a >> 16); spi_xfer(a >> 8); spi_xfer(a);",
+    "faulty": "spi_xfer(a); spi_xfer(a >> 8); spi_xfer(a >> 16);"
+   }
+  ]
+ },
+ {
+  "id": "F13",
+  "layer": "firmware",
+  "peripheral": "spi",
+  "title": "Chip select is toggled in the middle of a command",
+  "effect": "The driver switches it off and on again after the address. The flash forgets the command and treats the next bytes as a new one.",
+  "symptom": "La lecture flash SPI ne renvoie que des données fausses dès le premier octet, sur 4 octets, même à vitesse lente.",
+  "mutations": [
+   {
+    "file": "driver.c",
+    "clean": "spi_xfer(a >> 16); spi_xfer(a >> 8); spi_xfer(a);\n",
+    "faulty": "spi_xfer(a >> 16); spi_xfer(a >> 8); spi_xfer(a);\n  wr(SPI_BASE + SPI_CS, 0); wr(SPI_BASE + SPI_CS, 1);\n"
+   }
+  ]
+ },
+ {
+  "id": "D1",
+  "layer": "datasheet",
+  "peripheral": "dma",
+  "title": "LEN is documented as bytes minus one",
+  "effect": "The datasheet says to write the number of bytes minus one. The firmware obeys, and every copy is one byte short. The code itself is innocent.",
+  "symptom": "Toutes mes copies DMA perdent un octet à la fin, quelle que soit la longueur, même la plus simple.",
+  "datasheet": {
+   "dma": {
+    "LEN_unit": "bytes minus one"
+   }
+  }
+ },
+ {
+  "id": "D2",
+  "layer": "datasheet",
+  "peripheral": "dma",
+  "title": "LEN is documented in words",
+  "effect": "The datasheet says it counts 4-byte words. The firmware obeys and asks for a quarter of the data.",
+  "symptom": "La copie DMA ne transfère qu'environ un quart des données : 4 octets sur 15.",
+  "datasheet": {
+   "dma": {
+    "LEN_unit": "words"
+   }
+  }
+ },
+ {
+  "id": "D3",
+  "layer": "datasheet",
+  "peripheral": "dma",
+  "title": "START and IRQ_EN bits are swapped",
+  "effect": "The datasheet swaps the two. The firmware switches on the interrupt instead of starting the copy, and waits forever.",
+  "symptom": "En polling, la copie DMA ne démarre jamais et le programme se bloque. En mode interruption, ça passe.",
+  "datasheet": {
+   "dma": {
+    "CTRL.START": 1,
+    "CTRL.IRQ_EN": 0
+   }
+  }
+ },
+ {
+  "id": "D4",
+  "layer": "datasheet",
+  "peripheral": "dma",
+  "title": "DONE is documented at the wrong bit",
+  "effect": "The datasheet says bit 2, which does nothing. The firmware watches the wrong bit and never sees the copy finish.",
+  "symptom": "La copie DMA est complète en mémoire, mais le programme ne voit jamais qu'elle est terminée et reste bloqué.",
+  "datasheet": {
+   "dma": {
+    "STATUS.DONE": 2
+   }
+  }
+ },
+ {
+  "id": "D5",
+  "layer": "datasheet",
+  "peripheral": "dma",
+  "title": "DONE is documented as write 0 to clear",
+  "effect": "The datasheet says to write a 0, which has no effect. DONE stays on, so the next copy looks finished before it starts.",
+  "symptom": "La première copie DMA marche, mais avec deux copies de suite en mode interruption, tout se bloque.",
+  "datasheet": {
+   "dma": {
+    "DONE_clear": "write 0"
+   }
+  }
+ },
+ {
+  "id": "D6",
+  "layer": "datasheet",
+  "peripheral": "dma",
+  "title": "SRC and DST offsets are swapped",
+  "effect": "The datasheet swaps them, so the copy runs backwards. The empty destination is copied over the source.",
+  "symptom": "Après une copie DMA de 23 octets, la destination reste vide, rien n'est écrit, même dans le cas le plus simple.",
+  "datasheet": {
+   "dma": {
+    "SRC": 4,
+    "DST": 0
+   }
+  }
+ },
+ {
+  "id": "D7",
+  "layer": "datasheet",
+  "peripheral": "uart",
+  "title": "Baud formula misses the minus one",
+  "effect": "The datasheet leaves out the minus one. Each bit lasts one tick too long, and the receiver drifts out of step.",
+  "symptom": "Mon message UART de 17 octets arrive illisible à 12 cycles par bit en parité impaire, alors qu'à faible vitesse ça passe.",
+  "datasheet": {
+   "uart": {
+    "BAUDDIV_formula": "clocks per bit"
+   }
+  }
+ },
+ {
+  "id": "D8",
+  "layer": "datasheet",
+  "peripheral": "uart",
+  "title": "Parity polarity is documented backwards",
+  "effect": "The datasheet says 0 means odd. The firmware gets every parity setting backwards, and the receiver rejects the bytes.",
+  "symptom": "Tous les octets UART sont rejetés dès que j'active la parité, paire ou impaire. Sans parité, ça marche.",
+  "datasheet": {
+   "uart": {
+    "PARITY_ODD_value": 0
+   }
+  }
+ },
+ {
+  "id": "D9",
+  "layer": "datasheet",
+  "peripheral": "uart",
+  "title": "TX_FULL and TX_EMPTY bits are swapped",
+  "effect": "The datasheet swaps them. The queue is empty at the start, the firmware reads that as full, and it waits forever before sending anything.",
+  "symptom": "L'UART n'envoie rien du tout : le programme reste bloqué avant le premier octet.",
+  "datasheet": {
+   "uart": {
+    "STATUS.TX_FULL": 1,
+    "STATUS.TX_EMPTY": 0
+   }
+  }
+ },
+ {
+  "id": "D10",
+  "layer": "datasheet",
+  "peripheral": "uart",
+  "title": "EN and PARITY_EN bits are swapped",
+  "effect": "The datasheet swaps them. If no parity is wanted, the firmware switches on parity and never the port itself, so nothing is sent.",
+  "symptom": "Sans parité, l'UART n'émet rien et le programme se bloque. Avec la parité activée, il fonctionne.",
+  "datasheet": {
+   "uart": {
+    "CTRL.EN": 1,
+    "CTRL.PARITY_EN": 0
+   }
+  }
+ },
+ {
+  "id": "D11",
+  "layer": "datasheet",
+  "peripheral": "spi",
+  "title": "EN is documented at the wrong bit",
+  "effect": "The datasheet says bit 1. The block stays off, no transfer ever starts, and the firmware reads zeros.",
+  "symptom": "La lecture flash SPI ne renvoie que des zéros, dans tous les cas.",
+  "datasheet": {
+   "spi": {
+    "CTRL.EN": 1
+   }
+  }
+ },
+ {
+  "id": "D12",
+  "layer": "datasheet",
+  "peripheral": "spi",
+  "title": "BUSY and RXVALID bits are swapped",
+  "effect": "The datasheet swaps them. The firmware reads too early, then gets stuck: it waits for the data-ready bit to go off, which only happens once the data is read.",
+  "symptom": "La lecture de la mémoire flash SPI bloque complètement le programme, qui ne se termine jamais.",
+  "datasheet": {
+   "spi": {
+    "STATUS.BUSY": 1,
+    "STATUS.RXVALID": 0
+   }
+  }
+ },
+ {
+  "id": "T1",
+  "layer": "test",
+  "peripheral": "dma",
+  "title": "Checks one byte too many",
+  "effect": "It checks one byte past the end, which was never part of the copy. The chip and the firmware did everything right.",
+  "symptom": "La copie DMA de 23 octets a l'air parfaite en mémoire, mais mon test échoue juste après le dernier octet.",
+  "mutations": [
+   {
+    "file": "test.c",
+    "clean": "  const volatile uint8_t* got = (const volatile uint8_t*)dst;\n",
+    "faulty": "  const volatile uint8_t* got = (const volatile uint8_t*)dst;\n  n += 1;\n"
+   }
+  ]
+ },
+ {
+  "id": "T2",
+  "layer": "test",
+  "peripheral": "dma",
+  "title": "Last expected value is wrong",
+  "effect": "The last expected value is wrong by one bit. The data in memory is correct.",
+  "symptom": "La copie DMA de 80 octets échoue uniquement sur le tout dernier octet, alors que la donnée en mémoire est juste.",
+  "mutations": [
+   {
+    "file": "test.c",
+    "clean": "    EXPECT[i] = s >> 16;\n",
+    "faulty": "    EXPECT[i] = s >> 16;\n    if (i >= 5) EXPECT[i] ^= (i == n - 1);\n"
+   }
+  ]
+ },
+ {
+  "id": "T3",
+  "layer": "test",
+  "peripheral": "dma",
+  "title": "Checks memory without waiting for the copy",
+  "effect": "It forgets to wait and checks memory while the copy is still running. A moment later, everything would be correct.",
+  "symptom": "Mon test lit la mémoire et échoue au premier octet, mais quelques instants plus tard la copie DMA de 40 octets est parfaite.",
+  "mutations": [
+   {
+    "file": "test.c",
+    "clean": "  if (dma_copy(dst, src, len, M->irq, to)) finish(TIMEOUT, 0);\n",
+    "faulty": "  dma_start(dst, src, len, M->irq);\n"
+   }
+  ]
+ },
+ {
+  "id": "T4",
+  "layer": "test",
+  "peripheral": "dma",
+  "title": "Compares from the wrong address when unaligned",
+  "effect": "If the destination is not a multiple of 4, it starts one byte late. Everything looks shifted.",
+  "symptom": "Le test de copie DMA échoue dès le premier octet quand la destination n'est pas alignée, alors que la mémoire semble bonne.",
+  "mutations": [
+   {
+    "file": "test.c",
+    "clean": "  const volatile uint8_t* got = (const volatile uint8_t*)dst;\n",
+    "faulty": "  const volatile uint8_t* got = (const volatile uint8_t*)dst;\n  if (dst & 3) got += 1;\n"
+   }
+  ]
+ },
+ {
+  "id": "T5",
+  "layer": "test",
+  "peripheral": "dma",
+  "title": "Timeout is shorter than a legal copy",
+  "effect": "It gives up far too soon. The copy is running normally and would finish correctly.",
+  "symptom": "Le test déclare que la copie DMA de 40 octets a dépassé le délai, alors que la copie finit normalement un peu plus tard.",
+  "mutations": [
+   {
+    "file": "test.c",
+    "clean": "uint32_t to = 20000;",
+    "faulty": "uint32_t to = 60;"
+   }
+  ]
+ },
+ {
+  "id": "T6",
+  "layer": "test",
+  "peripheral": "dma",
+  "title": "Source and destination buffers overlap",
+  "effect": "The test places the destination 5 bytes after the source, so the copy overwrites source bytes it has not read yet.",
+  "symptom": "Après une copie DMA de 67 octets, seuls les 5 premiers sont justes, ensuite les données se répètent.",
+  "mutations": [
+   {
+    "file": "test.c",
+    "clean": "  uint32_t to = 20000;\n",
+    "faulty": "  uint32_t to = 20000;\n  dst = src + 5;\n  M->dst = dst;\n"
+   }
+  ]
+ },
+ {
+  "id": "T7",
+  "layer": "test",
+  "peripheral": "dma",
+  "title": "Signed value compared with unsigned",
+  "effect": "The test reads bytes as signed numbers. Anything from 128 up becomes negative and never matches.",
+  "symptom": "La copie DMA échoue seulement sur les octets dont la valeur dépasse 127, alors que la mémoire est correcte.",
+  "mutations": [
+   {
+    "file": "test.c",
+    "clean": "if (got[i] != EXPECT[i])",
+    "faulty": "if ((int)(int8_t)got[i] != (int)EXPECT[i])"
+   }
+  ]
+ },
+ {
+  "id": "T8",
+  "layer": "test",
+  "peripheral": "uart",
+  "title": "Line monitor expects the opposite parity",
+  "effect": "It listens for the opposite parity and rejects perfectly good bytes.",
+  "symptom": "Mon test UART rejette tous les octets dès que j'active la parité paire, alors que l'oscilloscope montre une trame correcte.",
+  "test_setup": {
+   "parity_inverted": true
+  }
+ },
+ {
+  "id": "T9",
+  "layer": "test",
+  "peripheral": "uart",
+  "title": "Expects a newline that nobody sends",
+  "effect": "It also expects a newline at the end, which nobody sends.",
+  "symptom": "Le message UART de 9 octets est reçu correctement, mais le test échoue juste après le dernier octet.",
+  "test_setup": {
+   "extra_bytes_hex": "0a"
+  }
+ },
+ {
+  "id": "T10",
+  "layer": "test",
+  "peripheral": "uart",
+  "title": "Line monitor is set to the wrong baud rate",
+  "effect": "It listens 3 clock ticks per bit too slowly and samples the wrong moments.",
+  "symptom": "Le test UART échoue à 40 cycles par bit et aussi dans le cas simple, alors que les octets émis sont bons.",
+  "test_setup": {
+   "extra_clocks_per_bit": 3
+  }
+ },
+ {
+  "id": "T11",
+  "layer": "test",
+  "peripheral": "spi",
+  "title": "Expected flash image is stale",
+  "effect": "Its copy is out of date: the first 4 bytes belong to an older version. The data read is correct.",
+  "symptom": "La lecture flash SPI échoue au premier octet, toujours sur les 4 premiers octets, quelle que soit la vitesse.",
+  "test_setup": {
+   "stale_first_bytes_hex": "a5a55a5a"
+  }
+ },
+ {
+  "id": "T12",
+  "layer": "test",
+  "peripheral": "spi",
+  "title": "Reads one address too high",
+  "effect": "It asks for the next address up, so every byte is shifted by one place.",
+  "symptom": "Les 16 octets lus en flash SPI semblent décalés d'une position par rapport à ce que j'attends.",
+  "mutations": [
+   {
+    "file": "test.c",
+    "clean": "uint32_t a = M->faddr;",
+    "faulty": "uint32_t a = M->faddr + 1;"
+   }
+  ],
+  "flash_address_offset": 1
+ }
+]

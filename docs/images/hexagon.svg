@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820" role="img" aria-label="Hexagonal architecture: the domain in the centre, use cases around it, ports on the edge, adapters outside">
+<title>Hexagonal architecture: the domain in the centre, use cases around it, ports on the edge, adapters outside</title>
+<defs><filter id="lift" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#000" flood-opacity=".09"/><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000" flood-opacity=".14"/></filter><marker id="g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.500 1.500 7 5 1.500 8.500" fill="none" stroke="#a9a9b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.500 1.500 7 5 1.500 8.500" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.500 1.500 7 5 1.500 8.500" fill="none" stroke="#ff3b30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="v" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.500 1.500 7 5 1.500 8.500" fill="none" stroke="#1f9d4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>text{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.01em}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0}.line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="1280" height="820" rx="28" fill="#fff"/>
+<text x="48" y="62" font-size="26" font-weight="650" fill="#1c1c1e" text-anchor="start">Hexagonal architecture</text>
+<text x="48" y="90" font-size="16" font-weight="400" fill="#6c6c72" text-anchor="start">Code dependencies only point inwards. The core never imports a tool or a framework.</text>
+<polygon points="810.0,430.0 658.0,693.3 354.0,693.3 202.0,430.0 354.0,166.7 658.0,166.7" fill="#eef6ff" stroke="#0a84ff" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="688.0,430.0 597.0,587.6 415.0,587.6 324.0,430.0 415.0,272.4 597.0,272.4" fill="#1c1c1e" stroke="#1c1c1e" stroke-width="14" stroke-linejoin="round"/>
+<text x="506" y="205" font-size="20" font-weight="650" fill="#0a84ff" text-anchor="middle">Application</text>
+<text x="506" y="228" font-size="14" font-weight="400" fill="#3a6ea5" text-anchor="middle">use cases and agents</text>
+<text x="506" y="346" font-size="24" font-weight="650" fill="#fff" text-anchor="middle">Domain</text>
+<text x="506" y="370" font-size="14" font-weight="400" fill="#b9b9c0" text-anchor="middle">pure rules, no input or output</text>
+<text x="506" y="408" font-size="15" font-weight="500" fill="#fff" text-anchor="middle">faults and case files</text>
+<text x="506" y="433" font-size="15" font-weight="500" fill="#fff" text-anchor="middle">register procedure</text>
+<text x="506" y="458" font-size="15" font-weight="500" fill="#fff" text-anchor="middle">eight experiments</text>
+<text x="506" y="483" font-size="15" font-weight="500" fill="#fff" text-anchor="middle">patch policy</text>
+<text x="506" y="508" font-size="15" font-weight="500" fill="#fff" text-anchor="middle">judgement and scores</text>
+<text x="506" y="644" font-size="14.5" font-weight="500" fill="#1d5fa8" text-anchor="middle">Investigate, repair, evaluate,</text>
+<text x="506" y="665" font-size="14.5" font-weight="500" fill="#1d5fa8" text-anchor="middle">tune prompts, produce cases</text>
+<rect x="40" y="322" width="166" height="76" rx="20" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(58 346) scale(1.16667)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path fill-rule="evenodd" d="M6 3.5h12A3.5 3.5 0 0 1 21.5 7v10a3.5 3.5 0 0 1-3.5 3.5H6A3.5 3.5 0 0 1 2.5 17V7A3.5 3.5 0 0 1 6 3.5Zm.9 5.2a1 1 0 0 0 0 1.4L8.8 12l-1.9 1.9a1 1 0 0 0 1.4 1.4l2.6-2.6a1 1 0 0 0 0-1.4L8.3 8.7a1 1 0 0 0-1.4 0Zm5.6 5.3a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2Z"/></g><g fill="#0a84ff" style="color:#0a84ff"></g></g>
+<text x="100" y="358" font-size="16" font-weight="600" fill="#1c1c1e" text-anchor="start">Command</text>
+<text x="100" y="378" font-size="16" font-weight="600" fill="#1c1c1e" text-anchor="start">line</text>
+<path d="M212 360 H 230" fill="none" stroke="#0a84ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#b)'/>
+<circle cx="242.4" cy="360" r="8" fill="#fff" stroke="#0a84ff" stroke-width="3"/>
+<rect x="40" y="462" width="166" height="76" rx="20" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(58 486) scale(1.16667)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path fill-rule="evenodd" d="M6 3.500h12A3.500 3.500 0 0 1 21.500 7v10a3.500 3.500 0 0 1-3.500 3.500H6A3.500 3.500 0 0 1 2.500 17V7A3.500 3.500 0 0 1 6 3.500ZM4.700 9.500v7.300c0 .9.7 1.500 1.500 1.500h11.600c.9 0 1.500-.7 1.500-1.500V9.500Z"/></g><g fill="#0a84ff" style="color:#0a84ff"><rect x="7" y="12" width="10" height="4" rx="2"/></g></g>
+<text x="100" y="498" font-size="16" font-weight="600" fill="#1c1c1e" text-anchor="start">Web</text>
+<text x="100" y="518" font-size="16" font-weight="600" fill="#1c1c1e" text-anchor="start">page</text>
+<path d="M212 500 H 230" fill="none" stroke="#0a84ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#b)'/>
+<circle cx="242.4" cy="500" r="8" fill="#fff" stroke="#0a84ff" stroke-width="3"/>
+<text x="40" y="300" font-size="14" font-weight="500" fill="#6c6c72" text-anchor="start">They drive the core</text>
+<text x="960" y="146" font-size="14" font-weight="500" fill="#6c6c72" text-anchor="start">The core drives them</text>
+<rect x="960" y="165" width="280" height="66" rx="20" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(978 184) scale(1.16667)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path fill-rule="evenodd" d="M8 5h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm1.7 3.2A1.5 1.5 0 0 0 8.2 9.7v4.6a1.5 1.5 0 0 0 1.5 1.5h4.6a1.5 1.5 0 0 0 1.5-1.5V9.7a1.5 1.5 0 0 0-1.5-1.5Z"/><path class="line" d="M9 2.4v1.2M12 2.4v1.2M15 2.4v1.2M9 20.4v1.2M12 20.4v1.2M15 20.4v1.2M2.4 9h1.2M2.4 12h1.2M2.4 15h1.2M20.4 9h1.2M20.4 12h1.2M20.4 15h1.2"/></g><g fill="#0a84ff" style="color:#0a84ff"><rect x="10" y="10" width="4" height="4" rx="1"/></g></g>
+<text x="1020" y="195" font-size="17" font-weight="600" fill="#1c1c1e" text-anchor="start">Verilator</text>
+<text x="1020" y="215" font-size="13.5" font-weight="400" fill="#6c6c72" text-anchor="start">the Ibex board, cycle by cycle</text>
+<path d="M688 198 H 948" fill="none" stroke="#c4c4ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#g)'/>
+<circle cx="676.1" cy="198" r="8" fill="#fff" stroke="#0a84ff" stroke-width="3"/>
+<text x="940" y="189" font-size="12.5" font-weight="500" fill="#6c6c72" text-anchor="end" class="m">Simulator</text>
+<rect x="960" y="245" width="280" height="66" rx="20" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(978 264) scale(1.16667)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path fill-rule="evenodd" d="M6 3.5h12A3.5 3.5 0 0 1 21.5 7v10a3.5 3.5 0 0 1-3.5 3.5H6A3.5 3.5 0 0 1 2.5 17V7A3.5 3.5 0 0 1 6 3.5Zm.9 5.2a1 1 0 0 0 0 1.4L8.8 12l-1.9 1.9a1 1 0 0 0 1.4 1.4l2.6-2.6a1 1 0 0 0 0-1.4L8.3 8.7a1 1 0 0 0-1.4 0Zm5.6 5.3a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2Z"/></g><g fill="#0a84ff" style="color:#0a84ff"></g></g>
+<text x="1020" y="275" font-size="17" font-weight="600" fill="#1c1c1e" text-anchor="start">Clang</text>
+<text x="1020" y="295" font-size="13.5" font-weight="400" fill="#6c6c72" text-anchor="start">C to a RISC-V image</text>
+<path d="M734 278 H 948" fill="none" stroke="#c4c4ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#g)'/>
+<circle cx="722.2" cy="278" r="8" fill="#fff" stroke="#0a84ff" stroke-width="3"/>
+<text x="940" y="269" font-size="12.5" font-weight="500" fill="#6c6c72" text-anchor="end" class="m">FirmwareCompiler</text>
+<rect x="960" y="325" width="280" height="66" rx="20" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(978 344) scale(1.16667)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><rect x="3" y="12" width="3.6" height="8" rx="1.5"/><rect x="8.2" y="8" width="3.6" height="12" rx="1.5"/><rect x="18.4" y="10" width="3.6" height="10" rx="1.5"/></g><g fill="#0a84ff" style="color:#0a84ff"><rect x="13.3" y="4" width="3.6" height="16" rx="1.5"/></g></g>
+<text x="1020" y="355" font-size="17" font-weight="600" fill="#1c1c1e" text-anchor="start">Verilator build</text>
+<text x="1020" y="375" font-size="13.5" font-weight="400" fill="#6c6c72" text-anchor="start">a patched chip, compiled</text>
+<path d="M780 358 H 948" fill="none" stroke="#c4c4ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#g)'/>
+<circle cx="768.4" cy="358" r="8" fill="#fff" stroke="#0a84ff" stroke-width="3"/>
+<text x="940" y="349" font-size="12.5" font-weight="500" fill="#6c6c72" text-anchor="end" class="m">ChipBuilder</text>
+<rect x="960" y="405" width="280" height="66" rx="20" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(978 424) scale(1.16667)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path d="M12 2.6c.5 4.700 2.200 6.900 7.900 8.100.9.2.9 1.400 0 1.600-5.700 1.200-7.400 3.400-7.900 8.100-.1.800-1.200.8-1.300 0-.5-4.700-2.200-6.900-7.900-8.100-.9-.2-.9-1.400 0-1.600 5.700-1.200 7.400-3.400 7.900-8.100.1-.8 1.200-.8 1.300 0Z" transform="translate(-.6 .4)"/></g><g fill="#0a84ff" style="color:#0a84ff"><circle cx="19" cy="5" r="2.300"/></g></g>
+<text x="1020" y="435" font-size="17" font-weight="600" fill="#1c1c1e" text-anchor="start">Mistral</text>
+<text x="1020" y="455" font-size="13.5" font-weight="400" fill="#6c6c72" text-anchor="start">mistral-5-nano, tool calls</text>
+<path d="M817 438 H 948" fill="none" stroke="#c4c4ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#g)'/>
+<circle cx="805.4" cy="438" r="8" fill="#fff" stroke="#0a84ff" stroke-width="3"/>
+<text x="940" y="429" font-size="12.5" font-weight="500" fill="#6c6c72" text-anchor="end" class="m">LanguageModel</text>
+<rect x="960" y="485" width="280" height="66" rx="20" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(978 504) scale(1.16667)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path class="line" d="M7.500 7.500 10.500 15M16.500 7.500 13.500 15M8.500 6h7"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/></g><g fill="#0a84ff" style="color:#0a84ff"><circle cx="12" cy="17.500" r="3.200"/></g></g>
+<text x="1020" y="515" font-size="17" font-weight="600" fill="#1c1c1e" text-anchor="start">LangGraph</text>
+<text x="1020" y="535" font-size="13.5" font-weight="400" fill="#6c6c72" text-anchor="start">runs the agents as a graph</text>
+<path d="M771 518 H 948" fill="none" stroke="#c4c4ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#g)'/>
+<circle cx="759.2" cy="518" r="8" fill="#fff" stroke="#0a84ff" stroke-width="3"/>
+<text x="940" y="509" font-size="12.5" font-weight="500" fill="#6c6c72" text-anchor="end" class="m">WorkflowEngine</text>
+<rect x="960" y="565" width="280" height="66" rx="20" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(978 584) scale(1.16667)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path class="line" d="M3 8.5h3.5v-4h5v4H15v-4h3.5v4H21"/></g><g fill="#0a84ff" style="color:#0a84ff"><path class="line" d="M3 19h6v-4h5.5v4H21"/></g></g>
+<text x="1020" y="595" font-size="17" font-weight="600" fill="#1c1c1e" text-anchor="start">OpenTelemetry</text>
+<text x="1020" y="615" font-size="13.5" font-weight="400" fill="#6c6c72" text-anchor="start">files, Phoenix, Langfuse</text>
+<path d="M725 598 H 948" fill="none" stroke="#c4c4ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#g)'/>
+<circle cx="713.0" cy="598" r="8" fill="#fff" stroke="#0a84ff" stroke-width="3"/>
+<text x="940" y="589" font-size="12.5" font-weight="500" fill="#6c6c72" text-anchor="end" class="m">Tracer</text>
+<rect x="960" y="645" width="280" height="66" rx="20" fill="#fff" filter="url(#lift)"/>
+<g transform="translate(978 664) scale(1.16667)" fill="#1c1c1e" stroke-width="1.9" style="color:#1c1c1e"><g><path d="M12 2.800c4.700 0 8 1.300 8 3.200v12c0 1.900-3.300 3.200-8 3.200S4 19.900 4 18V6c0-1.900 3.300-3.200 8-3.200Z"/></g><g fill="#0a84ff" style="color:#0a84ff"><path fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" d="M4.600 10c1.200 1.200 4 2 7.400 2s6.200-.8 7.400-2M4.600 15c1.200 1.200 4 2 7.400 2s6.200-.8 7.400-2"/></g></g>
+<text x="1020" y="675" font-size="17" font-weight="600" fill="#1c1c1e" text-anchor="start">JSON files</text>
+<text x="1020" y="695" font-size="13.5" font-weight="400" fill="#6c6c72" text-anchor="start">cases, runs, prompts</text>
+<path d="M679 678 H 948" fill="none" stroke="#c4c4ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end='url(#g)'/>
+<circle cx="666.8" cy="678" r="8" fill="#fff" stroke="#0a84ff" stroke-width="3"/>
+<text x="940" y="669" font-size="12.5" font-weight="500" fill="#6c6c72" text-anchor="end" class="m">Repositories</text>
+<circle cx="56" cy="782" r="8" fill="#fff" stroke="#0a84ff" stroke-width="3"/>
+<text x="74" y="787" font-size="14.5" font-weight="400" fill="#6c6c72" text-anchor="start">A port: an interface written in the words of the core. Swap the adapter behind it and nothing inside changes.</text>
+</svg>

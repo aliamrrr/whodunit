@@ -1,0 +1,23 @@
+{
+ "model": "mistral-5-nano",
+ "version": 0,
+ "faults": 18,
+ "cases": 36,
+ "looks": 1,
+ "checklist_right": 0.5833333333333334,
+ "base": {
+  "right": 0.9722222222222222,
+  "repaired": 0.8888888888888888,
+  "points": 1.3418211309523809
+ },
+ "best": {
+  "right": 0.9722222222222222,
+  "repaired": 0.8888888888888888,
+  "points": 1.3418211309523809
+ },
+ "gain_right_95": [
+  0,
+  0
+ ],
+ "dollars": 0.129
+}
